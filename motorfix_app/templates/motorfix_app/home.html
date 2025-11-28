@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorFix - Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #0099ff, #00bfff);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d9f1ff;
+        }
+
+        .nav-items {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropbtn {
+            background: none;
+            color: white;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            padding: 10px 0;
+            font-weight: 600;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 150px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        .dropdown-content a,
+        .dropdown-content button {
+            color: #0077cc;
+            padding: 12px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.95rem;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .dropdown-content a:hover,
+        .dropdown-content button:hover {
+            background-color: #f0f6ff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .logout-btn {
+            background: #ff4444;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #cc0000;
+        }
+
+        /* MAIN CONTENT */
+        .home-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: white;
+            color: #0077cc;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e6e6e6;
+        }
+
+        /* FOOTER */
+        .footer {
+            width: 100%;
+            background: #000; /* black background */
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">MotorFix</div>
+
+        <!-- MAIN NAVIGATION LINKS -->
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'book_service' %}">Book Service</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+
+        <div class="nav-items">
+
+            <!-- LANGUAGE DROPDOWN -->
+            <div class="dropdown">
+                <button class="dropbtn">Language ▾</button>
+                <div class="dropdown-content">
+                    <form action="{% url 'set_language' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="language" value="en">English</button>
+                        <button type="submit" name="language" value="sw">Kiswahili</button>
+                        <button type="submit" name="language" value="fr">French</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ADMIN DROPDOWN -->
+            <div class="dropdown">
+                <button class="dropbtn">Admin ▾</button>
+                <div class="dropdown-content">
+                    <a href="/admin/">Dashboard</a>
+                    <a href="{% url 'manage_bookings' %}">Manage Bookings</a>
+                    <a href="{% url 'view_users' %}">View Users</a>
+                </div>
+            </div>
+
+            <!-- LOGOUT -->
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+
+    <!-- MAIN HOME SCREEN -->
+    <div class="home-container">
+        <div class="container">
+            <h1>Welcome to MotorFix</h1>
+            <p>Your trusted partner for car service bookings. Fast, reliable, and professional.</p>
+
+            <a href="{% url 'book_service' %}" class="btn">Book a Service</a>
+
+            <!-- MECHANICS LIST REMOVED -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2025 MotorFix. All rights reserved.
+    </div>
+
+</body>
+</html>

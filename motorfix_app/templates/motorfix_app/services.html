@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorFix - Services</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #0099ff, #00bfff);
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+            font-weight: 600;
+        }
+
+        /* PAGE TITLE */
+        .page-header {
+            padding-top: 120px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+        }
+
+        /* SERVICES GRID */
+        .services-container {
+            width: 90%;
+            margin: 40px auto 100px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px;
+            font-size: 1.4rem;
+            color: #0077cc;
+        }
+
+        .card p {
+            margin: 0 15px 15px;
+            font-size: 1rem;
+        }
+
+        .book-btn {
+            display: block;
+            background: #0077cc;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 15px 20px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .book-btn:hover {
+            background: #005fa3;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 60px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">MotorFix</div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'book_service' %}">Book Service</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Our Car Services</h1>
+        <p>Choose from our trusted and affordable auto services</p>
+    </div>
+
+    <!-- SERVICES GRID -->
+    <div class="services-container">
+        <div class="cards">
+
+            <!-- EXISTING 9 CARDS (unchanged) -->
+            <div class="card">
+                <img src="{% static 'images/services/Battery.jpg' %}" alt="">
+                <h3>Battery Replacement</h3>
+                <p>Installation of new vehicle battery — Ksh 1300.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/suspension.jpg' %}" alt="">
+                <h3>Suspension Check</h3>
+                <p>Complete suspension safety analysis and tune-up - ksh 2800.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/transmission.jpg' %}" alt="">
+                <h3>Transmission Service</h3>
+                <p>Gearbox inspection, fluid change & repairs - ksh 6000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/sparkplug.jpg' %}" alt="">
+                <h3>Spark Plug Replacement</h3>
+                <p>Boost your engine power with new spark plugs - ksh 2000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/wiper.jpg' %}" alt="">
+                <h3>Wiper Blade Replacement</h3>
+                <p>Front and rear wiper installation for clarity - ksh 700.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/coolant.jpg' %}" alt="">
+                <h3>Coolant Flush</h3>
+                <p>Full coolant system cleaning & replacement - ksh 3550.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/oil.jpg' %}" alt="">
+                <h3>Oil Change</h3>
+                <p>Engine oil & filter replacement for best performance - ksh 500.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/engine.jpg' %}" alt="">
+                <h3>Engine Repair</h3>
+                <p>Advanced engine diagnostics and repair - ksh 7000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/carwash.jpg' %}" alt="">
+                <h3>Car Wash</h3>
+                <p>Interior + exterior professional car cleaning - ksh 500.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <!-- ⭐ NEW 4 CARDS ADDED BELOW ⭐ -->
+
+            <div class="card">
+                <img src="{% static 'images/services/maintenance.jpg' %}" alt="">
+                <h3>General Maintenance</h3>
+                <p>Routine check-up for all essential car functions - ksh 4000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/diagnostics.jpg' %}" alt="">
+                <h3>Engine Diagnostics</h3>
+                <p>Computerized scan to detect engine issues - ksh 7000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/brake.jpg' %}" alt="">
+                <h3>Brake Service</h3>
+                <p>Inspection & replacement of brake pads and fluids - ksh 5000.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <img src="{% static 'images/services/tyre.jpg' %}" alt="">
+                <h3>Tire Replacement</h3>
+                <p>New tires installation & balancing - ksh 800.00</p>
+                <a href="{% url 'book_service' %}" class="book-btn">Book Now</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2025 MotorFix. All rights reserved.
+    </footer>
+
+</body>
+</html>
