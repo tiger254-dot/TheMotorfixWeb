@@ -1,0 +1,20 @@
+a.button {
+    padding: 4px 8px;
+    background: #007bff;
+    color: white !important;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+a.button:hover {
+    background: #0056b3;
+}
+
+a.button[style*="red"] {
+    background: #dc3545 !important;
+}
+
+a.button[style*="red"]:hover {
+    background: #a71d2a !important;
+}
